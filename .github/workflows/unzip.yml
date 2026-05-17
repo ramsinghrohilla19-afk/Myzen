@@ -1,0 +1,26 @@
+name: Unzip Mobile Upload
+on: [push]
+
+permissions:
+  contents: write
+
+jobs:
+  unzip-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          unzip 9DEVS.zip -d ./
+          rm 9DEVS.zip
+
+      - name: Commit unzipped files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          git commit -m "Unzipped files from mobile upload" || exit 0
+          git push
+          
